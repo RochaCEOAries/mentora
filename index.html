@@ -291,6 +291,26 @@ function saveMentoraMemory() {
     JSON.stringify(mentoraMemory)
   );
 }
+  function registerMemoryHabit() {
+  const habit = prompt(
+    'Qual hábito ou comportamento você deseja registrar?'
+  );
+
+  if (!habit || !habit.trim()) return;
+
+  const confirmation = confirm(
+    'Deseja confirmar esta observação na memória da MENTORA?\n\n' + habit
+  );
+
+  if (!confirmation) return;
+
+  mentoraMemory.habits.push(habit.trim());
+
+  saveMentoraMemory();
+  renderMentoraMemory();
+
+  alert('Observação registrada com sucesso!');
+}
   
 function openMemoryProfile() {
 
