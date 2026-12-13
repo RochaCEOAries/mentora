@@ -338,7 +338,10 @@ function saveMemoryProfile() {
 profile.innerHTML = profileFields
   .filter(([title, value]) => value && value.trim())
   .map(([title, value]) =>
-    `<p><strong>${title}:</strong> ${value}</p>`
+    `<div style="display:block;width:100%;margin-bottom:12px;">
+      <strong>${title}:</strong>
+      <div style="display:block;margin-top:4px;">${value}</div>
+    </div>`
   )
   .join('') || 'Ainda estamos construindo seu perfil.';
 
