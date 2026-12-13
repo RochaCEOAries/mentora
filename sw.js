@@ -1,4 +1,4 @@
-const CACHE_NAME = "mentora-v1";
+const CACHE_NAME = 'mentora-v2';
 
 const FILES_TO_CACHE = [
   "./",
