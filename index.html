@@ -160,4 +160,43 @@ async function installApp(){if(!deferredPrompt){alert('Use o menu do Chrome e es
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
 </script>
+ 
+ <script>
+/* MENTORA — Estrutura inicial da memória inteligente */
+
+const MENTORA_MEMORY_KEY = 'mentora-v1-memory';
+
+const mentoraMemoryDefaults = {
+  profile: {},
+  preferences: [],
+  habits: [],
+  observations: [],
+  provisionalIdeas: [],
+  confirmedProjects: [],
+  learningHistory: [],
+  evolution: [],
+  lastReview: null
+};
+
+function loadMentoraMemory() {
+  try {
+    const saved = localStorage.getItem(MENTORA_MEMORY_KEY);
+    return saved
+      ? { ...mentoraMemoryDefaults, ...JSON.parse(saved) }
+      : { ...mentoraMemoryDefaults };
+  } catch (error) {
+    console.error('Erro ao carregar memória:', error);
+    return { ...mentoraMemoryDefaults };
+  }
+}
+
+let mentoraMemory = loadMentoraMemory();
+
+function saveMentoraMemory() {
+  localStorage.setItem(
+    MENTORA_MEMORY_KEY,
+    JSON.stringify(mentoraMemory)
+  );
+}
+ </script>
 </body></html>
