@@ -282,6 +282,42 @@ function saveMentoraMemory() {
     JSON.stringify(mentoraMemory)
   );
 }
+  
+function openMemoryProfile() {
+  document.getElementById('profileAbout').value =
+    mentoraMemory.profile.about || '';
+
+  document.getElementById('profileGoals').value =
+    mentoraMemory.profile.goals || '';
+
+  document.getElementById('profilePreferences').value =
+    mentoraMemory.profile.preferences || '';
+
+  document.getElementById('profileRoutine').value =
+    mentoraMemory.profile.routine || '';
+
+  document.getElementById('profileNotes').value =
+    mentoraMemory.profile.notes || '';
+
+  show('memoryProfileEditor');
+}
+
+function saveMemoryProfile() {
+  mentoraMemory.profile = {
+    about: document.getElementById('profileAbout').value.trim(),
+    goals: document.getElementById('profileGoals').value.trim(),
+    preferences: document.getElementById('profilePreferences').value.trim(),
+    routine: document.getElementById('profileRoutine').value.trim(),
+    notes: document.getElementById('profileNotes').value.trim()
+  };
+
+  saveMentoraMemory();
+  renderMentoraMemory();
+
+  alert('Perfil salvo com sucesso!');
+  show('memory');
+}
+  
   function renderMentoraMemory() {
   const profile = document.getElementById('memoryProfile');
   const habits = document.getElementById('memoryHabits');
