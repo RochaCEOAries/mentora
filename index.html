@@ -93,11 +93,16 @@ main{max-width:760px;margin:auto;padding:16px}.view{display:none}.view.active{di
     <span class="tag">Aprendizado contínuo</span>
   </div>
 
-  <div class="card">
-    <h3>Sobre mim</h3>
-    <p class="muted">Informações importantes sobre seu perfil, objetivos e preferências.</p>
-    <div id="memoryProfile" class="muted">Ainda estamos construindo seu perfil.</div>
+  
+<div class="card" onclick="openMemoryProfile()" style="cursor:pointer;">
+  <h3>Sobre mim</h3>
+  <p class="muted">Informações importantes sobre seu perfil, objetivos e preferências.</p>
+  <div id="memoryProfile" class="muted">Ainda estamos construindo seu perfil.</div>
+  <div class="muted" style="text-align:right;margin-top:10px;">
+    Editar perfil →
   </div>
+</div>
+  
 
   <div class="card">
     <h3>Hábitos observados</h3>
