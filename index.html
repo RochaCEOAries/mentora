@@ -327,9 +327,9 @@ function saveMemoryProfile() {
 
   if (!profile) return;
 
-  profile.textContent = Object.keys(mentoraMemory.profile).length
-    ? JSON.stringify(mentoraMemory.profile)
-    : 'Ainda estamos construindo seu perfil.';
+  profile.textContent = Object.values(mentoraMemory.profile)
+  .filter(value => value)
+  .join(' • ') || 'Ainda estamos construindo seu perfil.';
 
   habits.textContent = mentoraMemory.habits.length
     ? mentoraMemory.habits.join(' • ')
