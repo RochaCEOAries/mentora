@@ -327,9 +327,20 @@ function saveMemoryProfile() {
 
   if (!profile) return;
 
-  profile.textContent = Object.values(mentoraMemory.profile)
-  .filter(value => value)
-  .join(' • ') || 'Ainda estamos construindo seu perfil.';
+  const profileFields = [
+  ['Sobre mim', mentoraMemory.profile.about],
+  ['Meus objetivos', mentoraMemory.profile.goals],
+  ['Minhas preferências', mentoraMemory.profile.preferences],
+  ['Minha rotina', mentoraMemory.profile.routine],
+  ['Observações', mentoraMemory.profile.notes]
+];
+
+profile.innerHTML = profileFields
+  .filter(([title, value]) => value && value.trim())
+  .map(([title, value]) =>
+    `<p><strong>${title}:</strong> ${value}</p>`
+  )
+  .join('') || 'Ainda estamos construindo seu perfil.';
 
   habits.textContent = mentoraMemory.habits.length
     ? mentoraMemory.habits.join(' • ')
