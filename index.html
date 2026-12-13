@@ -134,7 +134,17 @@ let data=load();
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===id));window.scrollTo(0,0);render()}
+function show(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===id));
+
+ if(id==='memory'){
+   renderMentoraMemory();
+ }
+
+ window.scrollTo(0,0);
+ render();
+}
 function addTask(){let v=document.getElementById('taskInput').value.trim();if(!v)return;data.tasks.unshift({id:Date.now(),text:v,priority:document.getElementById('taskPriority').value,done:false});document.getElementById('taskInput').value='';save()}
 function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
 function delTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
