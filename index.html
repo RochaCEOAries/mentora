@@ -87,6 +87,36 @@ main{max-width:760px;margin:auto;padding:16px}.view{display:none}.view.active{di
  <div class="card"><h3>Instalação</h3><p class="muted">Depois de publicar em um endereço HTTPS, use o menu do Chrome e escolha “Instalar app” ou “Adicionar à tela inicial”.</p><button class="btn secondary" id="installBtn" onclick="installApp()" hidden>Instalar MENTORA</button></div>
  <div class="card"><h3>Privacidade</h3><p class="notice">Não há conta nem sincronização nesta versão. Os dados ficam no armazenamento local do navegador deste aparelho. Não use este protótipo para guardar senhas, documentos sensíveis ou dados bancários completos.</p><button class="btn danger" onclick="clearAll()">Apagar todos os dados deste app</button></div>
 </section>
+ <section id="memory" class="view">
+  <div class="sectionhead">
+    <h3>Minha Memória</h3>
+    <span class="tag">Aprendizado contínuo</span>
+  </div>
+
+  <div class="card">
+    <h3>Sobre mim</h3>
+    <p class="muted">Informações importantes sobre seu perfil, objetivos e preferências.</p>
+    <div id="memoryProfile" class="muted">Ainda estamos construindo seu perfil.</div>
+  </div>
+
+  <div class="card">
+    <h3>Hábitos observados</h3>
+    <p class="muted">A MENTORA registrará padrões para melhorar suas sugestões.</p>
+    <div id="memoryHabits" class="muted">Nenhum hábito registrado ainda.</div>
+  </div>
+
+  <div class="card">
+    <h3>Ideias em análise</h3>
+    <p class="muted">Pensamentos e planos que ainda precisam da sua confirmação.</p>
+    <div id="memoryIdeas" class="muted">Nenhuma ideia provisória registrada.</div>
+  </div>
+
+  <div class="card">
+    <h3>Projetos confirmados</h3>
+    <p class="muted">Objetivos e projetos que você decidiu desenvolver.</p>
+    <div id="memoryProjects" class="muted">Nenhum projeto confirmado ainda.</div>
+  </div>
+ </section>
 <div class="footer-note">MENTORA 1.0 • Protótipo experimental • Seus passos, sua evolução.</div>
 </main>
 <nav class="bottom">
@@ -94,6 +124,7 @@ main{max-width:760px;margin:auto;padding:16px}.view{display:none}.view.active{di
  <button class="nav" data-view="tasks" onclick="show('tasks')"><span>☑</span>Tarefas</button>
  <button class="nav" data-view="voice" onclick="show('voice')"><span>🎙</span>Voz</button>
  <button class="nav" data-view="review" onclick="show('review')"><span>◷</span>Revisão</button>
+ <button class="nav" data-view="memory" onclick="show('memory')"><span>🧠</span>Memória</button>
  <button class="nav" data-view="settings" onclick="show('settings')"><span>⚙</span>Ajustes</button>
 </nav>
 <script>
@@ -198,5 +229,29 @@ function saveMentoraMemory() {
     JSON.stringify(mentoraMemory)
   );
 }
+  function renderMentoraMemory() {
+  const profile = document.getElementById('memoryProfile');
+  const habits = document.getElementById('memoryHabits');
+  const ideas = document.getElementById('memoryIdeas');
+  const projects = document.getElementById('memoryProjects');
+
+  if (!profile) return;
+
+  profile.textContent = Object.keys(mentoraMemory.profile).length
+    ? JSON.stringify(mentoraMemory.profile)
+    : 'Ainda estamos construindo seu perfil.';
+
+  habits.textContent = mentoraMemory.habits.length
+    ? mentoraMemory.habits.join(' • ')
+    : 'Nenhum hábito registrado ainda.';
+
+  ideas.textContent = mentoraMemory.provisionalIdeas.length
+    ? mentoraMemory.provisionalIdeas.join(' • ')
+    : 'Nenhuma ideia provisória registrada.';
+
+  projects.textContent = mentoraMemory.confirmedProjects.length
+    ? mentoraMemory.confirmedProjects.join(' • ')
+    : 'Nenhum projeto confirmado ainda.';
+  }
  </script>
 </body></html>
